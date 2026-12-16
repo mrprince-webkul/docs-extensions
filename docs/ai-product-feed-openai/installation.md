@@ -44,7 +44,7 @@ The installer shows a numbered checklist as it works:
 | ① | Adds the `Webkul\OpenAIFeed\` namespace to `composer.json` (autoload). |
 | ② | Registers `OpenAIFeedServiceProvider` in `bootstrap/providers.php`. |
 | ③ | Runs `composer dump-autoload`. |
-| ④ ⑤ | Installs and builds the extension's front-end assets (`npm install`, `npm run build`). |
+| ④ ⑤ | Sets up the front-end assets in `public/themes/ai-feed-connector/build`. |
 | ⑥ | Runs the database migrations (`openai_feeds`, `openai_feed_logs`). |
 | ⑦ | Creates the `public/storage` link if it is missing (product images need it). |
 | ⑧ | Creates the feed record and a random 48-character security token. |
@@ -90,9 +90,11 @@ php artisan optimize:clear
    composer dump-autoload
    php artisan migrate
    php artisan storage:link
-   cd packages/Webkul/OpenAIFeed && npm install && npm run build && cd -
+   php artisan vendor:publish --tag=openai-feed-assets --force
    php artisan optimize:clear
    ```
+
+   This publishes the precompiled assets. For a source package that includes unbuilt assets, run `npm install` and `npm run build` inside `packages/Webkul/OpenAIFeed`.
 
 4. Open **OpenAI Feed › Configuration**, click **Generate Token**, fill in the form and save.
 

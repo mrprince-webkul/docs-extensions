@@ -20,6 +20,10 @@ On production, keep it alive with Supervisor. If you just deployed new code, run
 
 Only one generation runs at a time. Wait for it to finish, or click **Stop** on the dashboard. A run that has been stuck as *Running* for more than 35 minutes no longer blocks a new one.
 
+### A long generation runs twice
+
+Set the queue connection's `retry_after` (`DB_QUEUE_RETRY_AFTER` or `REDIS_QUEUE_RETRY_AFTER`) above the job's 30-minute timeout. Otherwise a second worker can pick up a job that is still running. Refresh the configuration cache if you use it, then run `php artisan queue:restart`.
+
 ### The run failed with "Feed generation failed. Check the application log"
 
 Open `storage/logs/laravel.log` and look for `[OpenAIFeed] Job failed:`. Common causes are a disk the server can't write to (`storage/app` must be writable by the web and queue user) and running out of memory (lower **Batch Size**).
@@ -92,7 +96,7 @@ The `token` in the URL doesn't match the saved **Feed Security Token**, usually 
 
 ### The feed URL returns 503
 
-The feed is enabled but hasn't been generated yet. Click **Generate Now** once.
+Click **Generate Now** to build the file. HTTP 503 appears before the first generation and after a format or gzip change until the new file is available.
 
 ### Can I still download the feed from `/storage/openai-feed/…`?
 

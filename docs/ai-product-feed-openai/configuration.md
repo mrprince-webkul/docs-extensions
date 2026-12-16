@@ -10,7 +10,7 @@ All feed settings are on one admin page: **OpenAI Feed › Configuration**. Chan
 2. Enter your seller name and URL in [Store Information](./store-information.md).
 3. Check the four required fields in [Attribute Mapping](./attribute-mapping.md), then save.
 
-Everything else is optional and has sensible defaults.
+If you change the format or gzip setting, generate the feed again. The public URL returns HTTP 503 until the file for the new settings is available.
 
 ## Settings pages
 

@@ -20,7 +20,7 @@ php artisan openai-feed:generate --queue
 |---|---|
 | *(none)* | Builds the feed in the terminal and prints rows written, file, size, duration and whether it was uploaded over SFTP. |
 | `--dry-run` | Shows the first 5 rows as a table. Nothing is written or uploaded. The best way to check a mapping change. |
-| `--show-url` | After building, prints the public feed URL **including your token**. Treat the output as a secret. |
+| `--show-url` | After building, prints the public feed URL **including your token**. This option applies only to inline generation. Treat the output as a secret. |
 | `--queue` | Dispatches a background job instead of building in the terminal. |
 | `--source=` | Label stored in the history: `manual` (default), `cron` or `api`. Any other value is rejected before anything is built. |
 

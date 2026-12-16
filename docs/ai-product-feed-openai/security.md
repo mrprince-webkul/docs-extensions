@@ -6,7 +6,7 @@ Your product feed is public-facing by design, because OpenAI must be able to fet
 
 ## The feed token
 
-- When a **Feed Security Token** is set, both `/openai-feed/products` and `/openai-feed/status` refuse any request without the matching `?token=` (**403 Forbidden**).
+- When a **Feed Security Token** is set, both `/openai-feed/products` and `/openai-feed/status` return **403 Forbidden** unless the request supplies the matching token. Both endpoints accept `?token=` or an `Authorization: Bearer <token>` header. Use the header when calling the endpoints from a script to keep the token out of URL logs.
 - Tokens are compared in constant time, so they can't be guessed one character at a time.
 - **Generate Token** creates 48 random hexadecimal characters (192 bits) using a cryptographically secure generator.
 - The status endpoint never includes the token in its response.

@@ -20,8 +20,6 @@ Open **Data Transfer → Export → + Create Export**.
 
 Set the **Type** to **Export Products to BigCommerce** and give it a **Code** - any short identifier, e.g. `bigcommerce_products`. Pick the **Credential** (the BigCommerce store to push to; only **active** credentials appear) - it is the only required field.
 
-![BigCommerce Credential filter](./assets/export/product-fileter.png)
-
 ![Export profile form filled](./assets/export/simple-product-export.png)
 
 ### 2. Choose what to export
@@ -42,7 +40,7 @@ Controls *which values* are sent for each product.
 ![Data to export](./assets/export/data-export.png)
 
 > [!NOTE]
-> If you don't pick a channel or locale, the job falls back to the store's **default channel and locale**.
+> If you don't pick a channel or locale, the job falls back to UnoPim's **default channel** and that channel's **default locale**.
 
 #### Data filters
 
