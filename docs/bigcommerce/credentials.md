@@ -61,7 +61,7 @@ You'll paste these into UnoPim next.
 
 In UnoPim, click **+ Create Credential** in the top-right corner.
 
-![Create BigCommerce credential form](./assets/cred/cred.png)
+![Create credential form](./assets/cred/cred.png)
 
 Fill in:
 

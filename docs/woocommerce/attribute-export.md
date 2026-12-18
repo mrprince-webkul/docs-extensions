@@ -30,13 +30,11 @@ After selecting the attribute export job type, configure the following options u
 
 When the filter is empty, the job exports every attribute listed under **Attributes to be used as Custom Attributes**, with its options as WooCommerce attribute terms. If that list is empty, it exports the attributes used as variant axes on configurable products. Other attributes are not exported.
 
-![Attribute Export Filters](assets/jobs/Fiters-attribute-import.png)
+![Attribute Export Filters](assets/jobs/save-attribute-export.png)
 
 ## Save and Run the Export Job
 
 After completing the required fields, click **Save changes** to create and save the export job.
-
-![Save changes](assets/jobs/save-attribute-export.png)
 
 Once the job is run, the export progress can be tracked from the **Job Tracker**.
 
